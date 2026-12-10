@@ -28,16 +28,17 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Configurar GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
       - name: Instalar dependências
         run: npm ci
 
       - name: Build de produção para GitHub Pages
         env:
-          VITE_BASE_PATH: /LandingPage---Ar/
+          VITE_BASE_PATH: "${{ steps.pages.outputs.base_path }}/"
         run: npm run build
-
-      - name: Configurar GitHub Pages
-        uses: actions/configure-pages@v5
 
       - name: Enviar artefato do build
         uses: actions/upload-pages-artifact@v3
