@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import { ArrowDown, CircleCheck, Clock, MapPin, ShieldCheck, Snowflake } from 'lucide-react';
 import { siteConfig } from '../../config/site';
+import { resolveAssetUrl } from '../../utils/asset';
 import { buildWhatsAppUrl } from '../../utils/whatsapp';
 import { Reveal } from '../ui/Reveal';
 import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 
 export function HeroSection() {
   const [imageError, setImageError] = useState(false);
-  const hasImage = Boolean(siteConfig.hero.media.imageUrl) && !imageError;
+  const heroImageUrl = resolveAssetUrl(siteConfig.hero.media.imageUrl);
   const whatsappUrl = buildWhatsAppUrl('default');
 
   const trustIcons = [ShieldCheck, CircleCheck, Clock] as const;
@@ -93,9 +94,9 @@ export function HeroSection() {
           <Reveal delay={0.12}>
             <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-2.5 shadow-xl shadow-slate-900/5">
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-slate-100">
-                {hasImage ? (
+                {heroImageUrl && !imageError ? (
                   <img
-                    src={siteConfig.hero.media.imageUrl}
+                    src={heroImageUrl}
                     alt={siteConfig.hero.media.imageAlt}
                     onError={() => setImageError(true)}
                     className="h-full w-full object-cover"

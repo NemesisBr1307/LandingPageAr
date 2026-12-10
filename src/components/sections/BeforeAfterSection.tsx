@@ -1,5 +1,6 @@
 import { CircleCheck, MoveHorizontal } from 'lucide-react';
 import { siteConfig } from '../../config/site';
+import { resolveAssetUrl } from '../../utils/asset';
 import { buildWhatsAppUrl } from '../../utils/whatsapp';
 import { BeforeAfterSlider } from '../ui/BeforeAfterSlider';
 import { Reveal } from '../ui/Reveal';
@@ -51,8 +52,8 @@ export function BeforeAfterSection() {
         <div className="lg:col-span-7">
           <Reveal delay={0.08}>
             <BeforeAfterSlider
-              beforeImageUrl={siteConfig.beforeAfter.beforeImageUrl}
-              afterImageUrl={siteConfig.beforeAfter.afterImageUrl}
+              beforeImageUrl={resolveAssetUrl(siteConfig.beforeAfter.beforeImageUrl)}
+              afterImageUrl={resolveAssetUrl(siteConfig.beforeAfter.afterImageUrl)}
               beforeAlt={siteConfig.beforeAfter.beforeAlt}
               afterAlt={siteConfig.beforeAfter.afterAlt}
               beforeLabel={siteConfig.beforeAfter.beforeLabel}

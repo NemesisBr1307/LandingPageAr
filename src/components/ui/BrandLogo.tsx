@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Snowflake } from 'lucide-react';
 import { siteConfig } from '../../config/site';
+import { resolveAssetUrl } from '../../utils/asset';
 
 interface BrandLogoProps {
   /** Caminho opcional de imagem SVG/PNG da logo oficial (sobrescreve siteConfig.brand.logoUrl) */
@@ -19,7 +20,7 @@ export function BrandLogo({
   className = '',
 }: BrandLogoProps) {
   const [imageFailed, setImageFailed] = useState(false);
-  const resolvedLogoUrl = logoUrl ?? siteConfig.brand.logoUrl;
+  const resolvedLogoUrl = resolveAssetUrl(logoUrl ?? siteConfig.brand.logoUrl);
   const shouldRenderImage = Boolean(resolvedLogoUrl) && !imageFailed;
 
   const isLightText = variant === 'light';
